@@ -23,6 +23,11 @@ jobs:
       - name: Install libraries
         run: pip install requests beautifulsoup4
 
+      -      - name: Test NATK connection
+        run: |
+          getent ahosts natk.ru || true
+          curl -4 -I -L --connect-timeout 10 --max-time 20 https://natk.ru/stud-grad/schedule/187?gid=331 || true
+
       - name: Get schedule
         run: python update.py
 

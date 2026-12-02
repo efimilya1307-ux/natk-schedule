@@ -3,7 +3,7 @@ import json
 from bs4 import BeautifulSoup
 from datetime import datetime
 
-URL = "https://natk.ru/stud-grad/schedule/187?gid=331"
+URL = "https://www.natk.ru/stud-grad/schedule/187?gid=331"
 
 response = requests.get(URL, timeout=30)
 response.raise_for_status()
